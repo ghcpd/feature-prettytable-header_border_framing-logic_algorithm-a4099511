@@ -1,0 +1,674 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `6a961152-3e1d-462d-85f8-aabd59663006`  
+> - **Started:** 4/20/2026, 7:20:41 AM  
+> - **Duration:** 1m 0s  
+> - **Exported:** 4/20/2026, 7:21:42 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_82034568.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_82034568.txt.**
+
+/tmp/prompt_82034568.txt
+
+<details>
+<summary>73 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo  (read & edit files here)
+8. - Docker container: bugbash-aa8f5133  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## RST table top border changed after recent update
+12. 
+13. Hi, I just updated prettytable to the latest version and noticed that my RST-styled tables now look different. The top border line of the table is using equals signs (`=`) instead of dashes (`-`). 
+14. 
+15. Before updating, when I printed a table with RST style, it looked like this:
+16. 
+17. ```
+18. +---------+---------+
+19. | Name    | Score   |
+20. +=========+=========+
+21. | Alice   |      95 |
+22. +---------+---------+
+23. | Bob     |      87 |
+24. +---------+---------+
+25. ```
+26. 
+27. Now after updating, the top border uses equals signs too:
+28. 
+29. ```
+30. +=========+=========+
+31. | Name    | Score   |
+32. +=========+=========+
+33. | Alice   |      95 |
+34. +---------+---------+
+35. | Bob     |      87 |
+36. +---------+---------+
+37. ```
+38. 
+39. The equals signs were only supposed to appear on the line between the header and the data rows, not on the very top of the table. This is breaking our documentation pipeline because the RST parser we use downstream gets confused by the different format.
+40. 
+41. I noticed this happens consistently when using `set_style(RSTTABLE)` or whatever the RST style option is called. It also seems to be worse when I pass specific field names to display - but even without that the top line is wrong.
+42. 
+43. I'm not sure if this is related to some kind of character encoding change or maybe a dependency update? We're running Python 3.11 on Ubuntu 22.04. I tried rolling back to the previous version and it renders correctly there.
+44. 
+45. This is kind of a big deal for us because we generate a lot of documentation tables in RST format and they all look wrong now. Is this an intentional change or a bug?
+46. 
+47. ## Setup (if needed)
+48. ```bash
+49. docker exec bugbash-aa8f5133 bash -c "cd /repo && pip install -e ."
+50. ```
+51. 
+52. ## Testing
+53. Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo are immediately visible
+54. in the container. No sync step is needed.
+55. ```bash
+56. docker exec bugbash-aa8f5133 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+57. ```
+58. 
+59. ## Workflow
+60. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo.
+61.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+62. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+63. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo.
+64. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+65.    docker exec bugbash-aa8f5133 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+66. 5. **Iterate** until all tests pass.
+67. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo && git diff` to output the final patch.
+68. 
+69. IMPORTANT:
+70. - Only modify files necessary to fix the bug.
+71. - Do NOT refactor or change unrelated code.
+72. - Ensure ALL existing tests still pass.
+73.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src.**
+
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src
+
+```
+prettytable
+```
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo**
+
+"src/prettytable/*.py" in /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo
+
+```
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/_version.py
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/colortable.py
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/__main__.py
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/__init__.py
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py**
+
+"rst|RST|header_separator|top_border|hrule" (/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>86 matches</summary>
+
+```
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:48:class HRuleStyle(IntEnum):
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:69:    RST = 17
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:93:HeaderStyleType: TypeAlias = Literal["cap", "title", "upper", "lower"] | None
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:146:    hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:163:    header_style: HeaderStyleType
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:214:    _header_style: HeaderStyleType
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:217:    _hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:248:    _hrule: str
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:260:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:269:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:270:            Allowed values: HRuleStyle
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:335:            "hrules",
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:437:        self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:570:    # Firstly, in the property setters defined in the ATTRIBUTE MANAGEMENT section.
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:595:        elif option == "hrules":
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:596:            self._validate_hrules(option, val)
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:738:                or (bits[1][-1] == "f" and bits[1].rstrip("f").isdigit())
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:762:    def _validate_hrules(self, name, val):
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:764:            assert val in list(HRuleStyle)
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:766:            msg = f"Invalid value for {name}. Must be HRuleStyle."
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1079:        start - index of first data row to include in output"""
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1190:    def header_style(self) -> HeaderStyleType:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1200:    def header_style(self, val: HeaderStyleType) -> None:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1234:    def hrules(self) -> HRuleStyle:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1239:        hrules - horizontal rules style.  Allowed values: HRuleStyle"""
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1240:        return self._hrules
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1242:    @hrules.setter
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1243:    def hrules(self, val: HRuleStyle) -> None:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1244:        self._validate_option("hrules", val)
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1245:        self._hrules = val
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1767:        elif style == TableStyle.RST:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1768:            self._set_rst_style()
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1781:        self._hrules = HRuleStyle.HEADER
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1789:    def _set_rst_style(self) -> None:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1792:        self._hrules = HRuleStyle.ALL
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1805:        self._hrules = HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1827:        self._hrules = HRuleStyle.NONE
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:1872:        self._hrules = random.choice(list(HRuleStyle))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2253:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2261:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2262:            Allowed values: HRuleStyle
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2315:        self._hrule = self._stringify_hrule(options)
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2328:        elif options["border"] and options["hrules"] in (
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2329:            HRuleStyle.ALL,
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2330:            HRuleStyle.FRAME,
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2332:            lines.append(self._stringify_hrule(options, where="top_"))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2344:            lines.append(self._stringify_row(row, options, self._hrule))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2346:                lines.append(self._stringify_hrule(options))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2352:                    self._stringify_hrule(options, where="bottom_"),
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2357:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2358:            lines.append(self._stringify_hrule(options, where="bottom_"))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2371:    def _stringify_hrule(
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2417:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2420:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2440:            if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2444:                    top_border_options = {
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2449:                        self._stringify_hrule(top_border_options, "top_")  # type: ignore[arg-type]
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2452:                    bits.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2512:            "hrules"
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2513:        ] != HRuleStyle.NONE:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2520:                bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2522:                bits.append(self._hrule)
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2525:    def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2607:        if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2609:            bits[row_height - 1].append(hrule)
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2644:        Keyword arguments are first interpreted as table formatting options, and
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2684:        Keyword arguments are first interpreted as table formatting options, and
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2730:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2738:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2739:            Allowed values: HRuleStyle
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2843:                options["hrules"] == HRuleStyle.ALL
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2848:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2853:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2857:            elif options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2859:            elif options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2945:        start - index of first data row to include in output
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2952:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:2953:            Allowed values: HRuleStyle
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3030:        if options["border"] and options["hrules"] in [
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3031:            HRuleStyle.ALL,
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3032:            HRuleStyle.FRAME,
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3040:            "hrules"
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3041:        ] in [HRuleStyle.ALL, HRuleStyle.HEADER]:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3052:            if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3055:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py:3378:            "use the 'HRuleStyle' and 'VRuleStyle' enums instead"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py (lines 2371-2530)
+
+<details>
+<summary>160 lines</summary>
+
+```
+2371.     def _stringify_hrule(
+2372.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2373.     ) -> str:
+2374.         if not options["border"] and not options["preserve_internal_border"]:
+2375.             return ""
+2376.         lpad, rpad = self._get_padding_widths(options)
+2377.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2378.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2379.         else:
+2380.             bits = [options["horizontal_char"]]
+2381.         # For tables with no data or fieldnames
+2382.         if not self._field_names:
+2383.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2384.             return "".join(bits)
+2385.         for field, width in zip(self._field_names, self._widths):
+2386.             if options["fields"] and field not in options["fields"]:
+2387.                 continue
+2388. 
+2389.             line = (width + lpad + rpad) * options["horizontal_char"]
+2390. 
+2391.             # If necessary, add column alignment characters (e.g. ":" for Markdown)
+2392.             if self._horizontal_align_char:
+2393.                 if self._align[field] in ("l", "c"):
+2394.                     line = " " + self._horizontal_align_char + line[2:]
+2395.                 if self._align[field] in ("c", "r"):
+2396.                     line = line[:-2] + self._horizontal_align_char + " "
+2397. 
+2398.             bits.append(line)
+2399.             if options["vrules"] == VRuleStyle.ALL:
+2400.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2401.             else:
+2402.                 bits.append(options["horizontal_char"])
+2403.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2404.             bits.pop()
+2405.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2406. 
+2407.         if options["preserve_internal_border"] and not options["border"]:
+2408.             bits = bits[1:-1]
+2409. 
+2410.         return "".join(bits)
+2411. 
+2412.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2413.         lines: list[str] = []
+2414.         if options["border"]:
+2415.             if options["vrules"] == VRuleStyle.ALL:
+2416.                 options["vrules"] = VRuleStyle.FRAME
+2417.                 lines.append(self._stringify_hrule(options, "top_"))
+2418.                 options["vrules"] = VRuleStyle.ALL
+2419.             elif options["vrules"] == VRuleStyle.FRAME:
+2420.                 lines.append(self._stringify_hrule(options, "top_"))
+2421.         endpoint = (
+2422.             options["vertical_char"]
+2423.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME)
+2424.             and options["border"]
+2425.             else " "
+2426.         )
+2427.         lpad, rpad = self._get_padding_widths(options)
+2428.         sum_widths = sum([n + lpad + rpad + 1 for n in self._widths])
+2429.         for title_line in title.split("\n"):
+2430.             padded = " " * lpad + title_line + " " * rpad
+2431.             lines.append(
+2432.                 endpoint + self._justify(padded, sum_widths - 1, "c") + endpoint
+2433.             )
+2434.         return "\n".join(lines)
+2435. 
+2436.     def _stringify_header(self, options: OptionsType) -> str:
+2437.         bits: list[str] = []
+2438.         lpad, rpad = self._get_padding_widths(options)
+2439.         if options["border"]:
+2440.             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+2441.                 # Use header_horizontal_char for the top border when set,
+2442.                 # so the header section is properly framed with consistent chars
+2443.                 if options["header_horizontal_char"]:
+2444.                     top_border_options = {
+2445.                         **options,
+2446.                         "horizontal_char": options["header_horizontal_char"],
+2447.                     }
+2448.                     bits.append(
+2449.                         self._stringify_hrule(top_border_options, "top_")  # type: ignore[arg-type]
+2450.                     )
+2451.                 else:
+2452.                     bits.append(self._stringify_hrule(options, "top_"))
+2453.                 if options["title"] and options["vrules"] in (
+2454.                     VRuleStyle.ALL,
+2455.                     VRuleStyle.FRAME,
+2456.                 ):
+2457.                     left_j_len = len(self.left_junction_char)
+2458.                     right_j_len = len(self.right_junction_char)
+2459.                     bits[-1] = (
+2460.                         self.left_junction_char
+2461.                         + bits[-1][left_j_len:-right_j_len]
+2462.                         + self.right_junction_char
+2463.                     )
+2464.                 bits.append("\n")
+2465.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2466.                 bits.append(options["vertical_char"])
+2467.             else:
+2468.                 bits.append(" ")
+2469.         # For tables with no data or field names
+2470.         if not self._field_names:
+2471.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2472.                 bits.append(options["vertical_char"])
+2473.             else:
+2474.                 bits.append(" ")
+2475.         for field, width in zip(self._field_names, self._widths):
+2476.             if options["fields"] and field not in options["fields"]:
+2477.                 continue
+2478.             if self._header_style == "cap":
+2479.                 fieldname = field.capitalize()
+2480.             elif self._header_style == "title":
+2481.                 fieldname = field.title()
+2482.             elif self._header_style == "upper":
+2483.                 fieldname = field.upper()
+2484.             elif self._header_style == "lower":
+2485.                 fieldname = field.lower()
+2486.             else:
+2487.                 fieldname = field
+2488.             if _str_block_width(fieldname) > width:
+2489.                 fieldname = fieldname[:width]
+2490.             bits.append(
+2491.                 " " * lpad
+2492.                 + self._justify(fieldname, width, self._align[field])
+2493.                 + " " * rpad
+2494.             )
+2495.             if options["border"] or options["preserve_internal_border"]:
+2496.                 if options["vrules"] == VRuleStyle.ALL:
+2497.                     bits.append(options["vertical_char"])
+2498.                 else:
+2499.                     bits.append(" ")
+2500. 
+2501.         # If only preserve_internal_border is true, then we just appended
+2502.         # a vertical character at the end when we wanted a space
+2503.         if not options["border"] and options["preserve_internal_border"]:
+2504.             bits.pop()
+2505.             bits.append(" ")
+2506.         # If vrules is FRAME, then we just appended a space at the end
+2507.         # of the last field, when we really want a vertical character
+2508.         if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2509.             bits.pop()
+2510.             bits.append(options["vertical_char"])
+2511.         if (options["border"] or options["preserve_internal_border"]) and options[
+2512.             "hrules"
+2513.         ] != HRuleStyle.NONE:
+2514.             bits.append("\n")
+2515.             if options["header_horizontal_char"]:
+2516.                 header_options = {
+2517.                     **options,
+2518.                     "horizontal_char": options["header_horizontal_char"],
+2519.                 }
+2520.                 bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+2521.             else:
+2522.                 bits.append(self._hrule)
+2523.         return "".join(bits)
+2524. 
+2525.     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+2526.         import wcwidth
+2527. 
+2528.         for index, field, value, width in zip(
+2529.             range(len(row)), self._field_names, row, self._widths
+2530.         ):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py (lines 2310-2375)
+
+<details>
+<summary>66 lines</summary>
+
+```
+2310.         # Turn all data in all rows into Unicode, formatted as desired
+2311.         formatted_rows = self._format_rows(rows)
+2312. 
+2313.         # Compute column widths
+2314.         self._compute_widths(formatted_rows, options)
+2315.         self._hrule = self._stringify_hrule(options)
+2316. 
+2317.         # Add title
+2318.         title = options["title"] or self._title
+2319.         if title:
+2320.             if self._style != TableStyle.MARKDOWN:
+2321.                 lines.append(self._stringify_title(title, options))
+2322.             else:
+2323.                 lines.extend([f"**{line}**" for line in title.split("\n")] + [""])
+2324. 
+2325.         # Add header or top of border
+2326.         if options["header"]:
+2327.             lines.append(self._stringify_header(options))
+2328.         elif options["border"] and options["hrules"] in (
+2329.             HRuleStyle.ALL,
+2330.             HRuleStyle.FRAME,
+2331.         ):
+2332.             lines.append(self._stringify_hrule(options, where="top_"))
+2333.             if title and options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2334.                 left_j_len = len(self.left_junction_char)
+2335.                 right_j_len = len(self.right_junction_char)
+2336.                 lines[-1] = (
+2337.                     self.left_junction_char
+2338.                     + lines[-1][left_j_len:-right_j_len]
+2339.                     + self.right_junction_char
+2340.                 )
+2341. 
+2342.         # Add rows
+2343.         for row, divider in zip(formatted_rows[:-1], dividers[:-1]):
+2344.             lines.append(self._stringify_row(row, options, self._hrule))
+2345.             if divider:
+2346.                 lines.append(self._stringify_hrule(options))
+2347.         if formatted_rows:
+2348.             lines.append(
+2349.                 self._stringify_row(
+2350.                     formatted_rows[-1],
+2351.                     options,
+2352.                     self._stringify_hrule(options, where="bottom_"),
+2353.                 )
+2354.             )
+2355. 
+2356.         # Add bottom of border
+2357.         if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+2358.             lines.append(self._stringify_hrule(options, where="bottom_"))
+2359. 
+2360.         if "orgmode" in self.__dict__ and self.orgmode:
+2361.             left_j_len = len(self.left_junction_char)
+2362.             right_j_len = len(self.right_junction_char)
+2363.             lines = [
+2364.                 "|" + new_line[left_j_len:-right_j_len] + "|"
+2365.                 for old_line in lines
+2366.                 for new_line in old_line.split("\n")
+2367.             ]
+2368. 
+2369.         return "\n".join(lines)
+2370. 
+2371.     def _stringify_hrule(
+2372.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2373.     ) -> str:
+2374.         if not options["border"] and not options["preserve_internal_border"]:
+2375.             return ""
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py (lines 1789-1810)
+
+<details>
+<summary>22 lines</summary>
+
+```
+1789.     def _set_rst_style(self) -> None:
+1790.         self.header = True
+1791.         self.border = True
+1792.         self._hrules = HRuleStyle.ALL
+1793.         self.padding_width = 1
+1794.         self.left_padding_width = 1
+1795.         self.right_padding_width = 1
+1796.         self.vertical_char = "|"
+1797.         self.junction_char = "+"
+1798.         self.horizontal_char = "-"
+1799.         self._horizontal_align_char = None
+1800.         self.header_horizontal_char = "="
+1801. 
+1802.     def _set_default_style(self) -> None:
+1803.         self.header = True
+1804.         self.border = True
+1805.         self._hrules = HRuleStyle.FRAME
+1806.         self._vrules = VRuleStyle.ALL
+1807.         self.padding_width = 1
+1808.         self.left_padding_width = 1
+1809.         self.right_padding_width = 1
+1810.         self.vertical_char = "|"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+Found the bug. In `_stringify_header`, when `header_horizontal_char` is set (RST uses `=`), it incorrectly uses that char for the **top** border too. The `=` should only appear between header and data rows, not at the top.
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py
+
+```
+File /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo/src/prettytable/prettytable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `bash`
+
+**Run RST tests**
+
+$ docker exec bugbash-aa8f5133 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs 2>&1"
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_rst.py::test_rst_output_with_fields PASSED
+tests/test_rst.py::test_rst_output_with_multiline_title PASSED
+tests/test_style.py::TestStyle::test_style[RST] PASSED
+tests/test_style.py::TestStyle::test_style_reset[RST] PASSED
+
+============================== 4 passed in 0.07s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_claude-sonnet-4.6_u7bzmipj/repo && git diff
+
+<details>
+<summary>25 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index 88df318..b27b998 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2438,18 +2438,7 @@ class PrettyTable:
+         lpad, rpad = self._get_padding_widths(options)
+         if options["border"]:
+             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+-                # Use header_horizontal_char for the top border when set,
+-                # so the header section is properly framed with consistent chars
+-                if options["header_horizontal_char"]:
+-                    top_border_options = {
+-                        **options,
+-                        "horizontal_char": options["header_horizontal_char"],
+-                    }
+-                    bits.append(
+-                        self._stringify_hrule(top_border_options, "top_")  # type: ignore[arg-type]
+-                    )
+-                else:
+-                    bits.append(self._stringify_hrule(options, "top_"))
++                bits.append(self._stringify_hrule(options, "top_"))
+                 if options["title"] and options["vrules"] in (
+                     VRuleStyle.ALL,
+                     VRuleStyle.FRAME,
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### 💬 Copilot
+
+**Root cause**: A recent change in `_stringify_header` incorrectly used `header_horizontal_char` (RST's `=`) for the table's top border, not just the header/data separator. 
+
+**Fix**: Removed the conditional branch that swapped in `header_horizontal_char` for the top border — the top border always uses the regular `horizontal_char` (`-`). The `=` separator between header and data rows is correctly applied later in the same method.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
