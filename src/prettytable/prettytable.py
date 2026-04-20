@@ -2438,18 +2438,7 @@ class PrettyTable:
         lpad, rpad = self._get_padding_widths(options)
         if options["border"]:
             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
-                # Use header_horizontal_char for the top border when set,
-                # so the header section is properly framed with consistent chars
-                if options["header_horizontal_char"]:
-                    top_border_options = {
-                        **options,
-                        "horizontal_char": options["header_horizontal_char"],
-                    }
-                    bits.append(
-                        self._stringify_hrule(top_border_options, "top_")  # type: ignore[arg-type]
-                    )
-                else:
-                    bits.append(self._stringify_hrule(options, "top_"))
+                bits.append(self._stringify_hrule(options, "top_"))
                 if options["title"] and options["vrules"] in (
                     VRuleStyle.ALL,
                     VRuleStyle.FRAME,
