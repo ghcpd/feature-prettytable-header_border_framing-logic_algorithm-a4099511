@@ -1,0 +1,72 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_gpt-5.4_ts8w7dqg/repo  (read & edit files here)
+- Docker container: bugbash-7e2b2149  (test here, repo mounted at /repo)
+
+## Problem Statement
+## RST table top border changed after recent update
+
+Hi, I just updated prettytable to the latest version and noticed that my RST-styled tables now look different. The top border line of the table is using equals signs (`=`) instead of dashes (`-`). 
+
+Before updating, when I printed a table with RST style, it looked like this:
+
+```
++---------+---------+
+| Name    | Score   |
++=========+=========+
+| Alice   |      95 |
++---------+---------+
+| Bob     |      87 |
++---------+---------+
+```
+
+Now after updating, the top border uses equals signs too:
+
+```
++=========+=========+
+| Name    | Score   |
++=========+=========+
+| Alice   |      95 |
++---------+---------+
+| Bob     |      87 |
++---------+---------+
+```
+
+The equals signs were only supposed to appear on the line between the header and the data rows, not on the very top of the table. This is breaking our documentation pipeline because the RST parser we use downstream gets confused by the different format.
+
+I noticed this happens consistently when using `set_style(RSTTABLE)` or whatever the RST style option is called. It also seems to be worse when I pass specific field names to display - but even without that the top line is wrong.
+
+I'm not sure if this is related to some kind of character encoding change or maybe a dependency update? We're running Python 3.11 on Ubuntu 22.04. I tried rolling back to the previous version and it renders correctly there.
+
+This is kind of a big deal for us because we generate a lot of documentation tables in RST format and they all look wrong now. Is this an intentional change or a bug?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-7e2b2149 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_gpt-5.4_ts8w7dqg/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-7e2b2149 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_gpt-5.4_ts8w7dqg/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_gpt-5.4_ts8w7dqg/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-7e2b2149 bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-header_border_framing-logic_algorithm-a4099511_gpt-5.4_ts8w7dqg/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
